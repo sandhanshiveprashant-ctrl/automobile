@@ -135,6 +135,6 @@ export const createBookingWithSlot = async ({ user, serviceId, vehicle, date, sl
   return booking.populate([
     { path: 'service', select: 'name priceEstimate durationMins' },
     { path: 'mechanic', select: 'name email' },
-    { path: 'user', select: 'name email' },
+    { path: 'user', select: 'name email phone' },
   ]);
 };

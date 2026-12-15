@@ -11,6 +11,7 @@ import mechanicRoutes from './mechanic.routes.js';
 import reviewRoutes from './review.routes.js';
 import notificationRoutes from './notification.routes.js';
 import adminRoutes from './admin.routes.js';
+import contactRoutes from './contact.routes.js';
 
 /** Combines all routers under /api. */
 const router = Router();
@@ -27,5 +28,6 @@ router.use('/mechanics', mechanicRoutes);
 router.use('/reviews', reviewRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/admin', adminRoutes);
+router.use('/contact', contactRoutes);
 
 export default router;

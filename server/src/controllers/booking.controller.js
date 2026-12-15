@@ -3,8 +3,9 @@ import ApiError from '../utils/ApiError.js';
 import ApiResponse from '../utils/ApiResponse.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import { createBookingWithSlot, dayRange, getAvailableSlots, toIsoDate } from '../services/booking.service.js';
-import { sendBookingConfirmation } from '../services/email.service.js';
+import { sendAdminNewBookingEmail, sendBookingConfirmation } from '../services/email.service.js';
 import { notifyNewBooking, notifyBookingStatus } from '../services/notification.service.js';
+import logger from '../utils/logger.js';
 
 /** GET /api/bookings/slots?date&service — slot availability for a service. */
 export const getSlots = asyncHandler(async (req, res) => {
@@ -28,7 +29,12 @@ export const createBooking = asyncHandler(async (req, res) => {
     notes,
   });
 
-  sendBookingConfirmation(booking).catch(() => {});
+  sendBookingConfirmation(booking).catch((err) =>
+    logger.error('Customer booking email failed:', err.message)
+  );
+  sendAdminNewBookingEmail(booking).catch((err) =>
+    logger.error('Admin booking email failed:', err.message)
+  );
   notifyNewBooking(booking).catch(() => {});
 
   return ApiResponse.created(res, { booking }, 'Booking created');
