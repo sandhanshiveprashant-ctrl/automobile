@@ -35,6 +35,7 @@ export default function Navbar() {
             <span className="flex items-center gap-1.5"><Car className="h-4 w-4" />Vehicles</span>
           </NavLink>
           <NavLink to="/services" className={linkClass}>Garage Services</NavLink>
+          <NavLink to="/contact" className={linkClass}>Contact Us</NavLink>
           {isAuthenticated && !isMechanic && <NavLink to="/my-bookings" className={linkClass}>My Bookings</NavLink>}
           {isAuthenticated && !isMechanic && <NavLink to="/account/orders" className={linkClass}>My Orders</NavLink>}
           {isMechanic && <NavLink to="/mechanic" className={linkClass}>Workshop</NavLink>}
@@ -118,6 +119,7 @@ export default function Navbar() {
           <nav className="flex flex-col gap-1">
             <NavLink to="/vehicles" className={linkClass} onClick={close}>Vehicles</NavLink>
             <NavLink to="/services" className={linkClass} onClick={close}>Garage Services</NavLink>
+            <NavLink to="/contact" className={linkClass} onClick={close}>Contact Us</NavLink>
             {isAuthenticated && !isMechanic && <NavLink to="/my-bookings" className={linkClass} onClick={close}>My Bookings</NavLink>}
             {isAuthenticated && !isMechanic && <NavLink to="/account/orders" className={linkClass} onClick={close}>My Orders</NavLink>}
             {isMechanic && <NavLink to="/mechanic" className={linkClass} onClick={close}>Workshop</NavLink>}

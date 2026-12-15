@@ -36,6 +36,7 @@ const env = Object.freeze({
   SMTP_USER: process.env.SMTP_USER || '',
   SMTP_PASS: process.env.SMTP_PASS || '',
   MAIL_FROM: process.env.MAIL_FROM || 'RonakAutoMobile <no-reply@garage.local>',
+  ADMIN_EMAIL: process.env.ADMIN_EMAIL || '',
 });
 
 export default env;

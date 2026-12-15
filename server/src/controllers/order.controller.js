@@ -4,8 +4,9 @@ import Vehicle from '../models/Vehicle.js';
 import ApiError from '../utils/ApiError.js';
 import ApiResponse from '../utils/ApiResponse.js';
 import asyncHandler from '../utils/asyncHandler.js';
-import { sendOrderConfirmation } from '../services/email.service.js';
+import { sendAdminNewOrderEmail, sendOrderConfirmation } from '../services/email.service.js';
 import { notifyNewOrder } from '../services/notification.service.js';
+import logger from '../utils/logger.js';
 
 /**
  * POST /api/orders — place an order from the current cart.
@@ -42,7 +43,12 @@ export const placeOrder = asyncHandler(async (req, res) => {
   );
   await Cart.findOneAndUpdate({ user: req.user._id }, { items: [] });
 
-  sendOrderConfirmation(order).catch(() => {});
+  sendOrderConfirmation(order, req.user).catch((err) =>
+    logger.error('Customer order email failed:', err.message)
+  );
+  sendAdminNewOrderEmail(order, req.user).catch((err) =>
+    logger.error('Admin order email failed:', err.message)
+  );
   notifyNewOrder(order).catch(() => {});
 
   return ApiResponse.created(res, { order }, 'Order placed');

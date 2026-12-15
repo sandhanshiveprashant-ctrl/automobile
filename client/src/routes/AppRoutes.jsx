@@ -13,6 +13,7 @@ const Home = lazy(() => import('../pages/public/Home.jsx'));
 const Login = lazy(() => import('../pages/public/Login.jsx'));
 const Register = lazy(() => import('../pages/public/Register.jsx'));
 const About = lazy(() => import('../pages/public/About.jsx'));
+const Contact = lazy(() => import('../pages/public/Contact.jsx'));
 
 const VehicleList = lazy(() => import('../pages/shop/VehicleList.jsx'));
 const VehicleDetail = lazy(() => import('../pages/shop/VehicleDetail.jsx'));
@@ -57,6 +58,7 @@ export default function AppRoutes() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
 
           <Route path="/vehicles" element={<VehicleList />} />
           <Route path="/vehicles/:id" element={<VehicleDetail />} />

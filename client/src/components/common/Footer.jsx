@@ -38,6 +38,7 @@ export default function Footer() {
           <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-200">Platform</h4>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link to="/about" className="text-slate-500 transition-colors hover:text-blue-600 dark:text-slate-400">About</Link></li>
+            <li><Link to="/contact" className="text-slate-500 transition-colors hover:text-blue-600 dark:text-slate-400">Contact Us</Link></li>
             <li><Link to="/login" className="text-slate-500 transition-colors hover:text-blue-600 dark:text-slate-400">Login</Link></li>
             <li><Link to="/register" className="text-slate-500 transition-colors hover:text-blue-600 dark:text-slate-400">Create account</Link></li>
           </ul>
