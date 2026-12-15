@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* The app toggles theme via the `data-theme="dark"` attribute on <html>.
+   Teach Tailwind's `dark:` variant to respond to that attribute. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  /* Brand palette (maps to the existing design-system colours) */
+  --color-primary: #2563eb;
+  --color-primary-strong: #1d4ed8;
+  --color-primary-ink: #1e40af;
+  --color-accent: #0891b2;
+  --color-gradient-from: #2563eb;
+  --color-gradient-to: #4f46e5;
+
+  --color-danger: #dc2626;
+  --color-ok: #059669;
+  --color-warn: #b45309;
+  --color-info: #0891b2;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.08);
+  --shadow-pop: 0 8px 24px rgb(15 23 42 / 0.08);
+  --shadow-overlay: 0 20px 45px rgb(15 23 42 / 0.14);
+}

@@ -1,0 +1,124 @@
+/* ============================================================
+   Garage Platform — design system
+   ============================================================ */
+
+:root {
+  /* palette */
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --text: #0f172a;
+  --text-soft: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --primary-ink: #1e40af;
+  --primary-soft: rgba(37, 99, 235, 0.12);
+  --accent: #0891b2;
+  --grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.13);
+  --warn: #b45309;
+  --warn-soft: rgba(217, 119, 6, 0.16);
+  --info: #0891b2;
+  --info-soft: rgba(8, 145, 178, 0.14);
+
+  /* type */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  /* shape */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+
+  /* elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --surface-2: #16213a;
+  --surface-3: #0e1830;
+  --text: #e6eaf2;
+  --text-soft: #c6cedb;
+  --muted: #94a3b8;
+  --border: #1e2a47;
+  --border-strong: #2a3a5c;
+
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --ok-soft: rgba(52, 211, 153, 0.16);
+  --warn-soft: rgba(251, 191, 36, 0.18);
+  --info-soft: rgba(14, 165, 233, 0.18);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ============ layout ============ */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-main {
+  flex: 1;
+  width: 100%;
+  padding: 28px 20px 56px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
